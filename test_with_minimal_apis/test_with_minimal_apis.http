@@ -1,0 +1,43 @@
+@test_with_minimal_apis_HostAddress = https://localhost:7023
+
+GET {{test_with_minimal_apis_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+GET {{test_with_minimal_apis_HostAddress}}/api/products
+
+###
+
+POST {{test_with_minimal_apis_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "Name": "iphone",
+  "Price": 25.1
+}
+
+
+###
+
+PUT {{test_with_minimal_apis_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "Id":2,
+  "Name": "iphone10",
+  "Price": 22.6
+}
+
+###
+
+@id=0
+DELETE {{test_with_minimal_apis_HostAddress}}/api/products/{{id}}
+
+###
+
+GET {{test_with_minimal_apis_HostAddress}}/api/products/{{id}}
+{
+    
+}
+###
